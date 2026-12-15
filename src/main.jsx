@@ -10,7 +10,7 @@ import './styles.css'
 import "./Topbar.css"
 import './Sidebar.css'
 import logo from './assets/logo.png'
-import vector from './assets/vector.png'
+import vector from './assets/Vector.png';
 import overviewIcon from './assets/overviewicon.png'
 import crowdIcon from './assets/Layer .png'
 import locationIcon from './assets/location.png'
