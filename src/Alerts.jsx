@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { io } from 'socket.io-client'
 import { getToken, siteId, timeZone } from './api'
-import './alerts.css'
+import './Alerts.css'
 
 const useSample = import.meta.env.VITE_SAMPLE_DATA === 'true'
 // Design preview only
