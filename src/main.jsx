@@ -7,10 +7,8 @@ import Dashboard from './Dashboard'
 import Entries from './Entries'
 import Alerts from './Alerts'
 import './styles.css'
-import './topbar.css'
+import "./Topbar.css"
 import './sidebar.css'
-
-// Images
 import logo from './assets/logo.png'
 import vector from './assets/vector.png'
 import overviewIcon from './assets/overviewicon.png'
