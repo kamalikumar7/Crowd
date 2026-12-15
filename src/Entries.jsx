@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { post, todayRange, timeZone } from './api'
 import dateIcon from './assets/date.png'
-import './entries.css'
+import './Entries.css'
 
 const PAGE_SIZE = 11
 const useSample = import.meta.env.VITE_SAMPLE_DATA === 'true'

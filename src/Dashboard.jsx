@@ -3,7 +3,7 @@ import { io } from 'socket.io-client'
 import { ResponsiveContainer, AreaChart, Area, CartesianGrid, ReferenceLine, PieChart, Pie, Cell, XAxis, YAxis, Tooltip } from 'recharts'
 import { post, getToken, siteId, timeZone, todayRange, yesterdayRange } from './api'
 import dateIcon from './assets/date.png'
-import './dashboard.css'
+import './Dashboard.css'
 
 const list = d => d?.buckets || []
 const time = r => new Date(r.utc).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', timeZone: timeZone() })
