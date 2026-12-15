@@ -8,7 +8,7 @@ import Entries from './Entries'
 import Alerts from './Alerts'
 import './styles.css'
 import "./Topbar.css"
-import './sidebar.css'
+import './Sidebar.css'
 import logo from './assets/logo.png'
 import vector from './assets/vector.png'
 import overviewIcon from './assets/overviewicon.png'
