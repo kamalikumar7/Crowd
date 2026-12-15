@@ -1,0 +1,424 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+.login-page {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  background-size: cover;
+  
+  background-repeat: no-repeat;
+  display: flex;
+
+  font-family: 'IBM Plex Sans', sans-serif;
+  padding: 40px 24px;
+}
+
+/* DARK OVERLAY ON BACKGROUND */
+
+.login-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.48);
+  z-index: -1;
+}
+
+/* MAIN LOGIN LAYOUT */
+
+.login-layout {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1070px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+/* LEFT WELCOME HEADING */
+
+.login-welcome {
+  flex: 1;
+  max-width: 520px;
+}
+
+.login-welcome h1 {
+  max-width: 428px;
+  margin: 0;
+  color: #ffffff;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 40px;
+  letter-spacing: 0.64px;
+}
+
+/* LOGIN CARD */
+
+.login-card {
+  width: 348px;
+  min-height: 316px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.18);
+}
+
+/* CARD HEADER */
+
+.login-card-header {
+  height: 105px;
+  width: 100%;
+  background: #006b65;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.brand-symbol {
+  font-size: 25px;
+  line-height: 1;
+}
+
+/* FORM BODY */
+
+.login-card-body {
+  padding: 18px 24px 24px;
+}
+
+.login-field {
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.login-field label {
+  display: block;
+  color: #0d0d0d;
+  opacity: 0.64;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.44px;
+}
+
+.login-field input {
+  width: 100%;
+  height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #dedede;
+  border-radius: 2px;
+  background: #ffffff;
+  color: #0d0d0d;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.login-field input:focus {
+  border-color: #009b91;
+}
+
+/* PASSWORD EYE ICON */
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 42px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 22px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.password-toggle img {
+  width: 18px;
+  height: 16px;
+  object-fit: contain;
+}
+
+/* LOGIN BUTTON */
+
+.login-submit {
+  width: 100%;
+  height: 40px;
+  margin-top: 2px;
+  border: none;
+  border-radius: 7px;
+  background: #009b91;
+  color: #ffffff;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.login-submit:hover {
+  background: #00867e;
+}
+
+.login-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ERROR MESSAGE */
+
+.login-error {
+  color: #dc2626;
+  font-size: 12px;
+  margin: 0 0 10px;
+}
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 900px) {
+  .login-layout {
+    max-width: 720px;
+    gap: 35px;
+  }
+
+  .login-welcome h1 {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .login-card {
+    width: 340px;
+  }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+  .login-page {
+    padding: 32px 20px;
+  }
+
+  .login-layout {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+  }
+
+  .login-welcome {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .login-welcome h1 {
+    width: 100%;
+    max-width: 100%;
+    font-size: 27px;
+    line-height: 35px;
+  }
+
+  .login-card {
+    width: 100%;
+    max-width: 360px;
+  }
+}
+
+@media (max-width: 380px) {
+  .login-welcome h1 {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}
+
+/* FIX FULL VIEWPORT WIDTH */
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+#root {
+  max-width: none !important;
+}
+
+.login-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px 24px;
+  background-size: cover;
+ 
+}
+
+/* MAIN CONTENT POSITION */
+
+.login-layout {
+  width: 100%;
+  max-width: 1070px;
+  margin: 0 auto;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* WELCOME HEADING - TWO LINES */
+
+.login-welcome {
+  flex: 1;
+  max-width: 520px;
+}
+
+.login-welcome h1 {
+  width: 460px;
+  max-width: 100%;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 40px;
+  letter-spacing: 0.3px;
+}
+
+/* LOGIN CARD SIZE */
+
+.login-card {
+  width: 348px;
+  min-height: 316px;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+
+/* HEADER COLOR */
+
+.login-card-header {
+  height: 105px;
+  background: #00645e;
+}
+
+/* BACKGROUND OVERLAY */
+
+.login-page::before {
+  background: rgba(0, 0, 0, 0.42);
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .login-layout {
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+  }
+
+  .login-welcome {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .login-welcome h1 {
+    width: 100%;
+    font-size: 27px;
+    line-height: 35px;
+  }
+
+  .login-card {
+    width: 100%;
+    max-width: 360px;
+  }
+}
+
+/* FLOATING LABEL - LOGIN ID AND PASSWORD */
+
+.login-page .login-card-body .login-field {
+  position: relative !important;
+  width: 100%;
+  margin-top: 12px;
+  margin-bottom: 24px;
+}
+
+.login-page .login-card-body .login-field label {
+  position: absolute !important;
+  top: -10px !important;
+  left: 12px !important;
+  z-index: 5;
+  display: block !important;
+  width: auto !important;
+  padding: 0 6px !important;
+  margin: 0 !important;
+  background: #ffffff !important;
+  color: #757575 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 20px !important;
+}
+
+.login-page .login-card-body .login-field input {
+  display: block !important;
+  width: 100% !important;
+  height: 52px !important;
+  padding: 12px 14px !important;
+  border: 1px solid #dedede !important;
+  border-radius: 4px !important;
+  background: #ffffff !important;
+  color: #111111 !important;
+  font-family: 'IBM Plex Sans', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.login-page .login-card-body .login-field input:focus {
+  border-color: #009b91 !important;
+}
+
+.login-page .password-wrapper {
+  position: relative !important;
+}
+
+.login-page .password-wrapper input {
+  padding-right: 42px !important;
+}
+
+.login-page .password-toggle {
+  z-index: 6;
+}

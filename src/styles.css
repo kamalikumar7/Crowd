@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+*{box-sizing:border-box}
+body{margin:0;font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:#0d0d0d;background:#f7f8fa}
+button,input,select{font:inherit}
+button{cursor:pointer;background:none;border:0;color:inherit}
+button:disabled{opacity:.4;cursor:default}
+.logo{display:block;width:96px;height:28px;background:url('./assets/logo.png') center/contain no-repeat}
+
+.login-page{position:relative;min-height:100vh;background:url('./assets/loginbac.png') center/cover}
+.login-page h1{position:absolute;left:11.5%;top:50%;width:428px;margin:0;color:#fff;font-size:32px;font-weight:600;line-height:40px;letter-spacing:.02em}
+.login{position:absolute;right:11.5%;top:50%;transform:translateY(-35%);width:360px;min-height:326px;border-radius:8px;overflow:hidden;background:#fff}
+.login-head{height:104px;display:grid;place-items:center;background:linear-gradient(160deg,#213c3e,#28595a)}
+.login-body{display:grid;gap:20px;padding:24px}
+.field{position:relative}
+.field>span,.field>label{position:absolute;top:-12px;left:8px;padding:0 4px;background:#fff;font-size:12px;font-weight:500;line-height:24px;letter-spacing:-.44px;color:#0d0d0de5;opacity:.64}
+.field input{width:312px;height:44px;padding:10px 12px;border:1px solid #ddd;border-radius:2px}
+.eye{position:absolute;right:12px;top:14px;width:18px;height:16px;padding:0;background:url('./assets/elements.png') center/contain no-repeat}
+.submit{height:36px;border-radius:6px;background:#43928f;color:#fff}
+
+.app{display:grid;grid-template-columns:202px minmax(0,1fr);min-height:100vh}
+.app.closed{grid-template-columns:72px minmax(0,1fr)}
+.closed aside span,.closed aside .logo{display:none}
+aside{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:14px 10px;color:#fff;background:linear-gradient(180deg,#272727,#285a5b 50%,#282828)}
+.brand{display:flex;justify-content:space-between;align-items:center;height:40px;margin-bottom:20px}
+nav{display:grid;gap:4px;flex:1;align-content:start}
+nav a,.logout{display:flex;align-items:center;gap:14px;height:42px;padding:0 14px;border-radius:4px;color:#fff;text-decoration:none}
+nav a.active{background:#ffffff47;box-shadow:inset 4px 0 #fff}
+i{font-style:normal;font-size:18px}
+header{display:flex;align-items:center;gap:20px;height:54px;padding:0 20px;background:#fff}
+header strong{font-size:16px;font-weight:500;padding-right:20px;border-right:1px solid #bbb}
+header select{height:30px;padding:0 10px;border:1px solid #ccc;border-radius:4px;background:#fff}
+.tools{margin-left:auto;display:flex;align-items:center;gap:16px}
+.lang{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border:1px solid #ddd;border-radius:99px}
+.lang b{padding:3px 6px;border-radius:50%;background:#62aead;color:#fff;font-weight:400}
+.avatar{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#bddfdf}
+
+main{padding:22px}
+.title{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:20px;font-weight:500;margin:0}
+.today{width:168px;padding:6px 14px;border:1px solid #ccc;border-radius:4px}
+.table{overflow-x:auto;border:1px solid #ddd;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:0 20px;height:44px;border-bottom:1px solid #e8e8e8;white-space:nowrap}
+th{background:#e8e8e8;font-weight:600}
+td{color:#6b6b73}
+td .avatar{width:22px;height:22px;margin-right:8px}
+.table p{padding:8px 14px}
+.pager{display:flex;justify-content:center;gap:6px;padding:10px}
+.pager .on{border-bottom:2px solid #43928f}
+.error{color:#b83227;margin:0}
+
+@media(max-width:900px){
+  .app{grid-template-columns:72px minmax(0,1fr)}
+  aside span,aside .logo,.tools,header strong{display:none}
+  .login-page{display:grid;place-content:center;justify-items:center;gap:24px;padding:16px}
+  .login-page h1,.login{position:static;transform:none;max-width:100%}
+  .field input{width:100%}
+}
+
+/* Figma sizing at 1440px */
+.app{grid-template-columns:240px minmax(0,1fr)}
+.app.closed{grid-template-columns:72px minmax(0,1fr)}
+aside{padding:16px 12px}
+nav a,.logout{height:50px;font-size:15px}
+header{height:58px;padding:0 24px}
+header strong{font-size:18px}
+header select{height:36px;min-width:158px}
+main{padding:24px}
+h1{font-size:21px}
+.today{width:200px;padding:9px 16px;background:#fff}
+@media(max-width:900px){.app{grid-template-columns:72px minmax(0,1fr)}}
+
+#root{width:100%;min-height:100vh}
