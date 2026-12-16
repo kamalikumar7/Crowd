@@ -41,7 +41,6 @@ export default function Login() {
       await login(email.trim(), password);
       navigate('/');
     } catch (err) {
-      console.log('Login error:', err); // check this in DevTools to see what your API returns
       setError(readError(err));
     } finally {
       setBusy(false);
