@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react'
 import { io } from 'socket.io-client'
 import { ResponsiveContainer, AreaChart, Area, CartesianGrid, ReferenceLine, PieChart, Pie, Cell, XAxis, YAxis, Tooltip } from 'recharts'
-import { post, getToken, siteId, timeZone, todayRange, yesterdayRange } from './api'
-import dateIcon from './assets/date.png'
+import { post, getToken, siteId, timeZone } from './api'
+import DateFilter, { useDate, todayStr, rangeFor } from './DateFilter'
+import greenArrow from './assets/hart-arrow-green.png'
+import redArrow from './assets/arrowred .png'
 import './Dashboard.css'
 
 const list = d => d?.buckets || []
 const time = r => new Date(r.utc).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', timeZone: timeZone() })
 const colors = { male: '#8ab0b0', female: '#bddfdf' }
-// Axis labels only, shown while there is no data
 const emptyHours = Array.from({ length: 11 }, (_, i) => ({ time: `${i + 8}:00` }))
 
-// Design preview only. Enabled by VITE_SAMPLE_DATA=true and labelled on screen.
+/* ---------- sample data (design preview only) ---------- */
 const useSample = import.meta.env.VITE_SAMPLE_DATA === 'true'
 const sample = Array.from({ length: 31 }, (_, i) => {
   const m = 480 + i * 20
@@ -104,12 +105,20 @@ function GenderPie({ rows }) {
   )
 }
 
-function Change({ now, before }) {
+/* ---------- comparison text + arrow ---------- */
+// More than before = green arrow, Less than before = red arrow
+function Change({ now, before, when }) {
   if (now == null || before == null) return <small>Comparison not available</small>
-  if (!before) return <small>No data for yesterday</small>
+  if (!before) return <small>No data for {when}</small>
   const percent = Math.round((now - before) / before * 100)
-  if (!percent) return <small>Same as yesterday</small>
-  return <small><em className={percent > 0 ? 'up' : 'down'}>{percent > 0 ? '↗' : '↘'}</em>{Math.abs(percent)}% {percent > 0 ? 'More' : 'Less'} than yesterday</small>
+  if (!percent) return <small>Same as {when}</small>
+  const up = percent > 0
+  return (
+    <small className={up ? 'up' : 'down'}>
+      <img className="trend-arrow" src={up ? greenArrow : redArrow} alt={up ? 'Increase' : 'Decrease'} />
+      {Math.abs(percent)}% {up ? 'More' : 'Less'} than {when}
+    </small>
+  )
 }
 
 const minutes = value => {
@@ -118,34 +127,43 @@ const minutes = value => {
   return `${String(Math.floor(secs / 60)).padStart(2, '0')}min ${String(secs % 60).padStart(2, '0')}sec`
 }
 
-function Metric({ label, now, before, text }) {
+function Metric({ label, now, before, text, when }) {
   return (
     <div className="metric">
       <h3>{label}</h3>
       <b>{text ?? now?.toLocaleString() ?? '–'}</b>
-      <Change now={now} before={before} />
+      <Change now={now} before={before} when={when} />
     </div>
   )
 }
 
 export default function Dashboard() {
-  const [today, setToday] = useState({})
-  const [previous, setPrevious] = useState({})
+  const { date } = useDate()                    // shared with Crowd Entries
+  const [today, setToday] = useState({})        // data for the selected date
+  const [previous, setPrevious] = useState({})  // data for the day before it
   const [live, setLive] = useState(null)
   const [error, setError] = useState('')
 
+  const isToday = date === todayStr()
+  const when = isToday ? 'yesterday' : 'previous day'
+
   useEffect(() => {
-    const load = (name, range, save) => post(`/analytics/${name}`, range)
-      .then(result => save(current => ({ ...current, [name]: result })))
-      .catch(err => setError(`${name}: ${err.message}`))
-    // Today first, so the screen fills sooner; yesterday (for comparison) afterwards
     let cancelled = false
+    setToday({})
+    setPrevious({})
+    setError('')
+
+    const load = (name, range, save) => post(`/analytics/${name}`, range)
+      .then(result => { if (!cancelled) save(current => ({ ...current, [name]: result })) })
+      .catch(err => { if (!cancelled) setError(`${name}: ${err.message}`) })
+
     const names = ['dwell', 'footfall', 'occupancy', 'demographics']
-    Promise.all(names.map(n => load(n, todayRange(), setToday))).then(() => {
-      if (!cancelled) names.slice(0, 3).forEach(n => load(n, yesterdayRange(), setPrevious))
+    // Selected date first, the day before it (for the comparison) afterwards
+    Promise.all(names.map(n => load(n, rangeFor(date), setToday))).then(() => {
+      if (!cancelled) names.slice(0, 3).forEach(n => load(n, rangeFor(date, -1), setPrevious))
     })
     return () => { cancelled = true }
-  }, [])
+  }, [date])
 
   useEffect(() => {
     const socket = io(import.meta.env.VITE_SOCKET_URL, { auth: { token: getToken() } })
@@ -165,22 +183,27 @@ export default function Dashboard() {
     <div className="dashboard">
       <div className="dashboard-title">
         <h1>Overview {preview && <span className="sample-tag">Sample data</span>}</h1>
-        <div className="today-date"><img src={dateIcon} alt="" />Today</div>
+        <DateFilter />
       </div>
       {error && <p className="dashboard-error" role="alert">{error}</p>}
 
       <h2>Occupancy</h2>
       <div className="cards">
         <section className="dashboard-panel pair">
-          <Metric label="Live Occupancy" now={live ?? list(today.occupancy).at(-1)?.avg} before={list(previous.occupancy).at(-1)?.avg} />
-          <Metric label="Today’s Footfall" now={today.footfall?.footfall} before={previous.footfall?.footfall} />
+          <Metric label="Live Occupancy" when={when}
+            now={(isToday ? live : null) ?? list(today.occupancy).at(-1)?.avg}
+            before={list(previous.occupancy).at(-1)?.avg} />
+          <Metric label={isToday ? 'Today’s Footfall' : 'Footfall'} when={when}
+            now={today.footfall?.footfall} before={previous.footfall?.footfall} />
         </section>
         <section className="dashboard-panel">
-          <Metric label="Avg Dwell Time" now={today.dwell?.avgDwellMinutes} before={previous.dwell?.avgDwellMinutes} text={minutes(today.dwell?.avgDwellMinutes)} />
+          <Metric label="Avg Dwell Time" when={when}
+            now={today.dwell?.avgDwellMinutes} before={previous.dwell?.avgDwellMinutes}
+            text={minutes(today.dwell?.avgDwellMinutes)} />
         </section>
       </div>
 
-      <Chart title="Overall Occupancy" data={preview ? sample : occupancy} lines={[['occupancy', '#5f9b9a']]} height={300} yTicks={[50, 100, 150, 200, 250]} live />
+      <Chart title="Overall Occupancy" data={preview ? sample : occupancy} lines={[['occupancy', '#5f9b9a']]} height={300} yTicks={[50, 100, 150, 200, 250]} live={isToday} />
 
       <h2>Demographics</h2>
       <div className="demo">

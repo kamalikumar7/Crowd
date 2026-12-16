@@ -2,23 +2,26 @@
 .entries * { box-sizing:border-box; }
 .entries-title { display:flex; align-items:center; justify-content:space-between; height:44px; margin-bottom:16px; }
 .entries-title h1 { margin:0; font-size:20px; font-weight:500; line-height:20px; }
-.entries-date { display:flex; align-items:center; gap:8px; width:200px; height:40px; padding:0 16px; border:1px solid #d5d5d5; border-radius:4px; background:#fff; font-size:16px; }
-.entries-date img { width:18px; height:18px; object-fit:contain; }
-.entries-table { overflow-x:auto; border:1px solid #d9d9d9; border-radius:8px; background:#fff; }
+.entries-pages span { border-color:transparent; }
+.entries-table { min-height:300px; overflow-x:auto; border:1px solid #d9d9d9; border-radius:8px; background:#fff; transition:opacity .15s; }
+.entries-table.is-loading { opacity:.5; pointer-events:none; }
 .entries table { width:100%; margin:0; border-collapse:collapse; }
 .entries th, .entries td { width:20%; padding:0 24px; border:0; border-bottom:1px solid #e8e8e8; font-size:14px; text-align:left; white-space:nowrap; }
 .entries th { height:54px; background:#e8e8e8; color:#0d0d0d; font-weight:600; }
 .entries td { height:49px; color:#6b6b73; }
 .entries tbody tr:last-child td { border-bottom:0; }
+.entries-table p { margin:0; padding:24px; color:#6b6b73; }
+
 .person-cell { display:flex; align-items:center; gap:8px; }
 .photo { display:grid; flex:none; place-items:center; width:26px; height:26px; border-radius:50%; object-fit:cover; background:#bddfdf; color:#1f4f4f; font-size:12px; }
 .sex { text-transform:capitalize; }
-.entries-table p { margin:0; padding:24px; color:#6b6b73; }
+
 .entries-pages { display:flex; flex-direction:row; align-items:center; justify-content:center; gap:10px; margin-top:18px; }
 .entries-pages button, .entries-pages span { display:grid; place-items:center; width:28px; height:28px; padding:0; border:1px solid transparent; border-radius:4px; background:transparent; box-shadow:none; color:#0d0d0d; font-size:14px; }
 .entries-pages button { cursor:pointer; }
 .entries-pages button:disabled { cursor:default; opacity:.5; }
 .entries-pages button.on { border-bottom:3px solid #43928f; border-radius:0; opacity:1; }
 .entries-pages span { border-color:#222; }
+
 .entries-error { color:#b83227; }
 .entries-sample { margin-left:8px; padding:3px 8px; border-radius:4px; background:#fff1cc; color:#7a5300; font-size:12px; vertical-align:middle; }

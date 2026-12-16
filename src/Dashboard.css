@@ -1,19 +1,8 @@
-/* Top bar */
-.content > header { display:flex; flex-direction:row; flex-wrap:nowrap; align-items:center; justify-content:flex-start; gap:24px; height:64px; padding:0 24px; background:#fff; position:static; }
-.content > header strong { padding:0 24px 0 0; border-right:1px solid #ccc; font-size:18px; font-weight:500; line-height:20px; white-space:nowrap; }
-.content > header .site { display:flex; align-items:center; gap:8px; width:auto; min-width:159px; height:36px; padding:8px; border:1px solid #ccc; border-radius:8px; }
-.content > header select { width:100%; height:auto; padding:0; border:0; background:#fff; }
-.content > header .tools { display:flex; align-items:center; gap:16px; margin-left:auto; }
-.content > header .lang { display:flex; align-items:center; justify-content:space-between; width:80px; height:48px; padding:4px 8px; border:1px solid #ddd; border-radius:36px; }
-.content > header .lang b { display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#47b2b0; color:#fff; font-weight:400; }
-
 /* Page */
 .dashboard { min-width:0; color:#202124; font-family:'IBM Plex Sans',sans-serif; }
 .dashboard * { box-sizing:border-box; }
 .dashboard-title { display:flex; align-items:center; justify-content:space-between; height:44px; }
 .dashboard-title h1 { margin:0; font-size:20px; font-weight:500; line-height:20px; }
-.today-date { display:flex; align-items:center; gap:8px; width:200px; height:40px; padding:0 14px; border:1px solid #ddd; border-radius:4px; background:#fff; font-size:16px; }
-.today-date img { width:18px; height:18px; object-fit:contain; }
 .dashboard h2 { margin:20px 0 12px; font-size:18px; font-weight:500; line-height:20px; }
 .dashboard h3 { margin:0; font-size:16px; font-weight:500; line-height:20px; }
 .dashboard-panel { min-width:0; padding:16px; border-radius:8px; background:#fff; }
@@ -26,10 +15,8 @@
 .pair .metric + .metric { position:relative; }
 .pair .metric + .metric::before { content:""; position:absolute; left:-40px; top:0; bottom:0; border-left:1px solid #e8eef5; }
 .metric b { display:block; margin:14px 0 12px; font-size:24px; font-weight:600; line-height:28px; }
-.metric small { display:block; font-size:13px; line-height:18px; }
-.metric em { display:block; font-style:normal; font-size:16px; line-height:16px; }
-.metric .up { color:#3bb273; }
-.metric .down { color:#b83227; }
+.metric small { display:flex; align-items:center; gap:6px; font-size:13px; line-height:18px; }
+.trend-arrow { width:18px; height:12px; object-fit:contain; }
 
 /* Charts */
 .chart-head { display:flex; align-items:center; justify-content:space-between; }
@@ -50,7 +37,6 @@
   .dashboard .cards, .dashboard .demo { grid-template-columns:1fr; }
   .dashboard .pair { column-gap:32px; }
   .pair .metric + .metric::before { left:-16px; }
-  .content > header strong, .content > header .tools { display:none; }
 }
 
 .sample-tag { margin-left:8px; padding:3px 8px; border-radius:4px; background:#fff1cc; color:#7a5300; font-size:12px; font-weight:500; vertical-align:middle; }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { post, todayRange, timeZone } from './api'
-import dateIcon from './assets/date.png'
+import { post, timeZone } from './api'
+import DateFilter, { useDate, todayStr, rangeFor } from './DateFilter'
 import './Entries.css'
 
 const PAGE_SIZE = 11
@@ -33,23 +33,26 @@ const toRow = r => ({
 })
 
 function pageList(page, last) {
-  if (last <= 5) return Array.from({ length: last }, (_, i) => i + 1)
-  if (page < 3) return [1, 2, 3, '…', last]
-  if (page > last - 2) return [1, '…', last - 2, last - 1, last]
-  return [1, '…', page, '…', last]
+  if (last <= 7) return Array.from({ length: last }, (_, i) => i + 1)
+  if (page <= 4) return [1, 2, 3, 4, 5, '…', last]                       // page 4 → 1 2 3 4 5 … 378
+  if (page >= last - 3) return [1, '…', last - 4, last - 3, last - 2, last - 1, last]
+  return [1, '…', page - 1, page, page + 1, '…', last]                   // page 10 → 1 … 9 10 11 … 378
 }
 
 export default function Entries() {
+  const { date } = useDate()                 // shared with Overview
+  const isToday = date === todayStr()
   const [page, setPage] = useState(1)
-  const [rows, setRows] = useState(null)
+  const [rows, setRows] = useState(null)     // null only before the very first response
+  const [loading, setLoading] = useState(true)
   const [totalPages, setTotalPages] = useState(0)
   const [error, setError] = useState('')
 
   useEffect(() => {
     let stale = false
-    setRows(null)
+    setLoading(true)                         // keep the old rows on screen while loading
     setError('')
-    post('/analytics/entry-exit', { ...todayRange(), pageNumber: page, pageSize: PAGE_SIZE })
+    post('/analytics/entry-exit', { ...rangeFor(date), pageNumber: page, pageSize: PAGE_SIZE })
       .then(d => {
         if (stale) return
         setRows((d.records || d.data || []).map(toRow))
@@ -60,8 +63,9 @@ export default function Entries() {
         setError(e.message)
         setRows([])
       })
+      .finally(() => { if (!stale) setLoading(false) })
     return () => { stale = true }
-  }, [page])
+  }, [page, date])
 
   const preview = useSample && rows?.length === 0 && page === 1
   const shown = preview ? sampleRows : rows || []
@@ -71,11 +75,11 @@ export default function Entries() {
     <div className="entries">
       <div className="entries-title">
         <h1>Overview {preview && <span className="entries-sample">Sample data</span>}</h1>
-        <div className="entries-date"><img src={dateIcon} alt="" />Today</div>
+        <DateFilter onChange={() => setPage(1)} />
       </div>
       {error && <p className="entries-error" role="alert">{error}</p>}
 
-      <div className="entries-table">
+      <div className={`entries-table${loading && rows ? ' is-loading' : ''}`}>
         <table>
           <thead>
             <tr>{['Name', 'Sex', 'Entry', 'Exit', 'Dwell Time'].map(h => <th key={h}>{h}</th>)}</tr>
@@ -97,15 +101,17 @@ export default function Entries() {
             ))}
           </tbody>
         </table>
-        {!rows ? <p>Loading…</p> : !shown.length && <p>No entries for today.</p>}
+        {!rows
+          ? <p>Loading…</p>
+          : !loading && !shown.length && <p>No entries for {isToday ? 'today' : 'this date'}.</p>}
       </div>
 
       <nav className="entries-pages" aria-label="Pagination">
-        <button aria-label="Previous page" disabled={page === 1} onClick={() => setPage(page - 1)}>‹</button>
+        <button aria-label="Previous page" disabled={page === 1 || loading} onClick={() => setPage(page - 1)}>‹</button>
         {pageList(page, last).map((n, i) => n === '…'
           ? <span key={`gap${i}`}>…</span>
-          : <button key={n} className={n === page ? 'on' : ''} disabled={preview && n !== 1} onClick={() => setPage(n)}>{n}</button>)}
-        <button aria-label="Next page" disabled={preview || page >= last} onClick={() => setPage(page + 1)}>›</button>
+          : <button key={n} className={n === page ? 'on' : ''} disabled={(preview && n !== 1) || loading} onClick={() => setPage(n)}>{n}</button>)}
+        <button aria-label="Next page" disabled={preview || page >= last || loading} onClick={() => setPage(page + 1)}>›</button>
       </nav>
     </div>
   )
